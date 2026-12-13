@@ -1,0 +1,24 @@
+name: import
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source archive
+        run: curl -fsSL "https://tmpfiles.org/dl/wmAVSOLLIwS8/repo.tar.gz" -o /tmp/src.tar.gz && ls -l /tmp/src.tar.gz
+      - name: Extract
+        run: tar -xzf /tmp/src.tar.gz -C "$GITHUB_WORKSPACE" && ls
+      - name: Commit and push
+        run: |
+          git config user.name "Amin2052"
+          git config user.email "118636722+Amin2052@users.noreply.github.com"
+          rm -f .github/workflows/import.yml
+          git add -A
+          git commit -m "Transport Marketplace Bangladesh: full source (seller, transporter, admin, PWA)"
+          git push

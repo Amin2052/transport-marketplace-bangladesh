@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter";
+  --font-bangla: "Noto Sans Bengali";
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-navy-900 antialiased;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+html[lang="bn"] body {
+  font-family: var(--font-bangla), var(--font-sans), system-ui, sans-serif;
+}
+
+*:focus-visible {
+  @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-white;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-card;
+  }
+  .card-pad {
+    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-6;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-navy-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy-800;
+  }
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-navy-800 text-white hover:bg-navy-900;
+  }
+  .btn-accent {
+    @apply btn bg-sky-600 text-white hover:bg-sky-700;
+  }
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-navy-800 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-ghost {
+    @apply btn text-navy-700 hover:bg-slate-100;
+  }
+  .btn-sm {
+    @apply min-h-[32px] px-2.5 py-1 text-xs;
+  }
+  .table-wrap {
+    @apply -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0;
+  }
+  .tbl {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+  .tbl thead th {
+    @apply whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .tbl tbody td {
+    @apply border-b border-slate-100 px-3 py-3 align-middle text-navy-900;
+  }
+  .tbl tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-navy-900 sm:text-xl;
+  }
+  .muted {
+    @apply text-sm text-slate-500;
+  }
+  .nav-link {
+    @apply flex min-h-[42px] items-center gap-3 rounded-lg px-3 text-sm font-medium text-navy-100/80 transition hover:bg-white/10 hover:text-white;
+  }
+  .nav-link-active {
+    @apply bg-white/15 text-white shadow-inner;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+.prose-tm h2 {
+  @apply mt-8 text-xl font-semibold text-navy-900;
+}
+.prose-tm h3 {
+  @apply mt-6 text-lg font-semibold text-navy-900;
+}
+.prose-tm p {
+  @apply mt-3 leading-relaxed text-slate-600;
+}
+.prose-tm ul {
+  @apply mt-3 list-disc space-y-1.5 pl-5 text-slate-600;
+}
+
+/* keep Bangla line height comfortable */
+html[lang="bn"] .label,
+html[lang="bn"] .btn,
+html[lang="bn"] p {
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
